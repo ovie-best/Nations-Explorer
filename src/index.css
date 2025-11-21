@@ -1,13 +1,750 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap");
+
+:root {
+  /* ---------------- Dark Mode Colors ------------ */
+  --Dark-Mode-Elements: hsl(209, 23%, 22%);
+  --Dark-Mode-Background: hsl(207, 26%, 17%);
+
+  /* ---------------- Dark Mode Colors ------------ */
+  --Light-Mode-Text: hsl(200, 15%, 8%);
+  --Light-Mode-Input: hsl(0, 0%, 52%);
+  --Light-Mode-Background: hsl(0, 0%, 98%);
+
+  --Dark-Mode-Text-and-light-Mode-Elements: hsl(0, 0%, 100%);
+
+  --Homepage-Items-font-size: 14px;
+  --Detail-Page-font-size: 16px;
+
+  --font-light: 300;
+  --font-regular: 600;
+  --font-bold: 800;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+[data-theme="dark"] {
+  --background-color: hsl(207, 26%, 17%);
+  --elements: hsl(209, 23%, 22%);
+  --text-color: hsl(0, 0%, 100%);
+  --details-color: hsl(0, 0%, 80%);
+}
+
+[data-theme="light"] {
+  --background-color: hsl(0, 0%, 98%);
+  --elements: hsl(0, 0%, 100%);
+  --text-color: hsl(200, 15%, 8%);
+  --details-color: hsl(200, 15%, 30%);
+}
+
+/* - [Font Awesome](https://fontawesome.com)
+- [IcoMoon](https://icomoon.io)
+- [Ionicons](https://ionicons.com) */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+header {
+  padding: 20px 0;
+  background-color: var(--elements);
+  color: var(--text-color);
+}
+
+body {
+  background-color: var(--background-color);
+}
+
+.search,
+.header,
+.mode-switch-btn,
+.query,
+.mode {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header {
+  justify-content: space-between;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.mode {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mode-switch-btn {
+  justify-content: space-between;
+  gap: 10px;
+  background-color: transparent;
+  outline: none;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  color: var(--text-color);
+}
+
+.num-countires button {
+  padding: 8px 10px;
+  cursor: pointer;
+  background-color: var(--Dark-Mode-Background);
+  color: hsl(0, 0%, 100%);
+  border: none;
+  border-radius: 4px;
+}
+
+.num-countires button:hover,
+.num {
+  background-color: var(--Light-Mode-Text);
+  color: var(--Dark-Mode-Text-and-light-Mode-Elements);
+}
+
+.num {
+  border-radius: 50%;
+  padding: 7px;
+  margin-right: 5px;
+}
+
+.mode-switch-btn:hover {
+  background-color: var(--background-color);
+  border-radius: 4px;
+}
+
+.mode-switch-btn h2 {
+  font-size: var(--Homepage-Items-font-size);
+}
+
+.search {
+  background-color: var(--elements);
+  color: var(--text-color);
+  padding: 8px 15px;
+  width: 400px;
+  gap: 10px;
+  justify-content: flex-start;
+  border-radius: 5px;
+}
+
+.filter {
+  background-color: var(--elements);
+  color: var(--text-color);
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+}
+
+.search input {
+  background-color: var(--elements);
+  border: none;
+  color: var(--text-color);
+  width: 100%;
+  height: 100%;
+}
+
+.search input:focus,
+.filter:focus {
+  border: none;
+  outline: none;
+}
+
+.query {
+  justify-content: space-between;
+  width: 80%;
+  margin: 30px auto;
+}
+
+ul li {
+  list-style: none;
+}
+
+.country-list {
+  width: 80%;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.country {
+  width: 220px;
+  height: 320px;
+  background-color: var(--elements);
+  color: var(--text-color);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.country:hover {
+  background-color: hsl(0, 0%, 88%);
+  color: var(--Light-Mode-Text);
+}
+
+.country h3 {
+  font-weight: var(--font-bold);
+  margin-bottom: 10px;
+}
+
+.country span {
+  font-weight: var(--font-regular);
+}
+
+.country div {
+  padding: 30px 15px;
+}
+
+.country img {
+  width: 100%;
+
+  border-radius: 5px 5px 0 0;
+}
+
+.details {
+  width: 80%;
+  margin: 0 auto;
+}
+
+.bor,
+.back-btn {
+  background-color: var(--elements);
+  color: var(--Light-Mode-Input);
+  border: 1px solid var(--Light-Mode-Input);
+  border-radius: 4px;
+}
+
+.back-btn {
+  margin: 30px 0;
+  padding: 5px 10px;
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background-color: var(--text-color);
+  color: var(--elements);
+}
+
+.bor {
+  padding: 3px 12px;
+  margin-right: 5px;
+  margin-left: 3px;
+  margin-top: 5px;
+}
+.fl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.borders {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.selected-country {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  color: var(--text-color);
+}
+
+.selected-country p {
+  font-weight: var(--font-light);
+  color: var(--details-color);
+}
+
+.selected-country p span {
+  font-weight: var(--font-regular);
+  color: var(--text-color);
+}
+
+.country p {
+  font-weight: var(--font-light);
+}
+
+.flag {
+  width: 50%;
+  height: auto;
+}
+
+.cd {
+  width: 50%;
+}
+
+.flag img {
+  width: 100%;
+}
+
+.country-info {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 50px;
+  margin-bottom: 50px;
+}
+
+.abt-country h1 {
+  margin-bottom: 30px;
+  font-weight: var(--font-bold);
+}
+
+.num-countires {
+  text-align: center;
+  text-transform: uppercase;
+  font-size: var(--font-bold);
+  background-color: hsl(0, 0%, 88%);
+  color: var(--Dark-Mode-Elements);
+  padding: 10px 20px;
+  border-radius: 5px;
+  width: 80%;
+  margin: 0 auto;
+  margin-bottom: 30px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.loader,
+.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: var(--font-bold);
+  font-size: 2.5em;
+  margin-top: 50px;
+}
+
+/*///////////////////////////// reducer ////////////////////////////*/
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 6rem;
+}
+
+.counter * {
+  font-size: inherit;
+  padding: 0.8rem;
+}
+
+/*///////////////////////////// CSS KEYFRAMES ANIMATIONS ////////////////////////////*/
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slide In From Left */
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Slide In From Right */
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Slide In From Top */
+@keyframes slideInFromTop {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Scale In Animation */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Apply animations to elements */
+header {
+  animation: slideInFromTop 0.6s ease-out;
+}
+
+.query {
+  animation: fadeIn 0.8s ease-in;
+}
+
+.country {
+  animation: scaleIn 0.5s ease-out;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.country:hover {
+  transform: translateY(-5px);
+}
+
+.selected-country {
+  animation: fadeIn 0.6s ease-in;
+}
+
+.back-btn {
+  animation: slideInFromLeft 0.5s ease-out;
+  transition: all 0.3s ease;
+}
+
+.search {
+  transition: all 0.3s ease;
+}
+
+.search:focus-within {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.filter {
+  transition: all 0.3s ease;
+}
+
+.filter:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/*///////////////////////////// RESPONSIVE DESIGN ////////////////////////////*/
+
+/* Tablet Devices (481px - 768px) */
+@media screen and (max-width: 768px) {
+  .header {
+    width: 90%;
+    flex-direction: row;
+    padding: 10px 0;
+  }
+
+  .header h1 {
+    font-size: 1.2rem;
+  }
+
+  .mode-switch-btn h2 {
+    font-size: 0.9rem;
+  }
+
+  .query {
+    width: 90%;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .filter {
+    width: 100%;
+  }
+
+  .country-list {
+    width: 90%;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .country {
+    width: 200px;
+    height: 300px;
+  }
+
+  .selected-country {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .flag {
+    width: 100%;
+  }
+
+  .cd {
+    width: 100%;
+  }
+
+  .country-info {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .details {
+    width: 90%;
+  }
+
+  .num-countires {
+    width: 90%;
+    font-size: 0.9rem;
+    padding: 8px 15px;
+  }
+
+  .counter {
+    margin: 3rem 1rem;
+    font-size: 1.5rem;
+  }
+}
+
+/* Mobile Devices (max-width: 480px) */
+@media screen and (max-width: 480px) {
+  html {
+    font-size: 90%;
+  }
+
+  header {
+    padding: 15px 0;
+  }
+
+  .header {
+    width: 95%;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .header h1 {
+    font-size: 1.1rem;
+  }
+
+  .mode-switch-btn {
+    padding: 6px 12px;
+  }
+
+  .mode-switch-btn h2 {
+    font-size: 0.85rem;
+  }
+
+  .query {
+    width: 95%;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px auto;
+  }
+
+  .search {
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .filter {
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .country-list {
+    width: 95%;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .country {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    min-height: 320px;
+  }
+
+  .country div {
+    padding: 20px 12px;
+  }
+
+  .country h3 {
+    font-size: 1.1rem;
+  }
+
+  .country p {
+    font-size: 0.9rem;
+  }
+
+  .selected-country {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .flag {
+    width: 100%;
+  }
+
+  .cd {
+    width: 100%;
+  }
+
+  .country-info {
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .abt-country h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .details {
+    width: 95%;
+  }
+
+  .back-btn {
+    margin: 20px 0;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+  }
+
+  .borders {
+    flex-wrap: wrap;
+  }
+
+  .bor {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+  }
+
+  .num-countires {
+    width: 95%;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.85rem;
+    padding: 10px 15px;
+  }
+
+  .num-countires button {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .loader,
+  .error {
+    font-size: 1.5rem;
+    margin-top: 30px;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .counter {
+    margin: 2rem 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  .counter * {
+    padding: 0.5rem;
+  }
+}
+
+/* Large Desktop Devices (min-width: 1200px) */
+@media screen and (min-width: 1200px) {
+  .header {
+    width: 85%;
+    max-width: 1400px;
+  }
+
+  .query {
+    width: 85%;
+    max-width: 1400px;
+  }
+
+  .country-list {
+    width: 85%;
+    max-width: 1400px;
+  }
+
+  .details {
+    width: 85%;
+    max-width: 1400px;
+  }
+
+  .num-countires {
+    width: 85%;
+    max-width: 1400px;
+  }
+
+  .country {
+    width: 250px;
+    height: 350px;
+  }
+}
+
+/* Extra Small Devices (max-width: 320px) */
+@media screen and (max-width: 320px) {
+  html {
+    font-size: 85%;
+  }
+
+  .header h1 {
+    font-size: 1rem;
+  }
+
+  .mode-switch-btn h2 {
+    font-size: 0.75rem;
+  }
+
+  .country {
+    width: 100%;
+  }
+
+  .abt-country h1 {
+    font-size: 1.3rem;
+  }
+
+  .loader,
+  .error {
+    font-size: 1.2rem;
+  }
 }
